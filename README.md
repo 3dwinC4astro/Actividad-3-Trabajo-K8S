@@ -1,4 +1,4 @@
-**Edwin Giovanni Castro Rosero**  
+**EDWIN GEOVANY CASTRO ROSERO**  
 Maestría en Arquitectura de Software  
 Universidad de La Sabana
 
