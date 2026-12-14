@@ -4,7 +4,7 @@
 replicaCount: 1
 
 image:
-  tag: "4df4e9d"
+  tag: "e82125b"
   pullPolicy: Always
 
 config:
