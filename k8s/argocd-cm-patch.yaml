@@ -1,0 +1,3 @@
+# ArgoCD revisa el repositorio cada 60 segundos (por defecto son 3 minutos)
+data:
+  timeout.reconciliation: 60s

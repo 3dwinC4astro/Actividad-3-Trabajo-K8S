@@ -15,10 +15,10 @@ kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubuse
 kubectl -n argocd rollout status deployment/argocd-server --timeout=300s
 
 # 3. Exponer la interfaz de ArgoCD en https://localhost:8443
-kubectl -n argocd patch svc argocd-server --type merge -p '{\"spec\":{\"type\":\"NodePort\",\"ports\":[{\"name\":\"https\",\"port\":443,\"targetPort\":8080,\"nodePort\":30443}]}}'
+kubectl -n argocd patch svc argocd-server --type merge --patch-file k8s/argocd-server-patch.yaml
 
 # 4. Revisar el repo cada 60 segundos (por defecto son 3 minutos)
-kubectl -n argocd patch configmap argocd-cm --type merge -p '{\"data\":{\"timeout.reconciliation\":\"60s\"}}'
+kubectl -n argocd patch configmap argocd-cm --type merge --patch-file k8s/argocd-cm-patch.yaml
 kubectl -n argocd rollout restart statefulset/argocd-application-controller
 
 # 5. Aplicaciones
