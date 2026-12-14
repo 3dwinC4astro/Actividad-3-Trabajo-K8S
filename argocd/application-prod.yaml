@@ -1,0 +1,27 @@
+# Aplicacion de ArgoCD para PROD.
+# Mismo chart que dev pero con values-prod.yaml (3 replicas, mas recursos).
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: pdf-compressor-prod
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/3dwinC4astro/Actividad-3-Trabajo-K8S.git
+    targetRevision: main
+    path: helm/microservicio
+    helm:
+      releaseName: pdf-compressor
+      valueFiles:
+        - values.yaml
+        - values-prod.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: pdf-prod
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

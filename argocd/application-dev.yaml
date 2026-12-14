@@ -1,0 +1,28 @@
+# Aplicacion de ArgoCD para DEV.
+# ArgoCD revisa la rama main, arma el chart con values.yaml + values-dev.yaml
+# y deja el cluster igual a lo que hay en Git.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: pdf-compressor-dev
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/3dwinC4astro/Actividad-3-Trabajo-K8S.git
+    targetRevision: main
+    path: helm/microservicio
+    helm:
+      releaseName: pdf-compressor
+      valueFiles:
+        - values.yaml
+        - values-dev.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: pdf-dev
+  syncPolicy:
+    automated:
+      prune: true     # borra lo que se quite del repo
+      selfHeal: true  # deshace cambios hechos a mano en el cluster
+    syncOptions:
+      - CreateNamespace=true
