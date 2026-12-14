@@ -9,7 +9,7 @@ image:
 
 config:
   environment: "dev"
-  message: "Compresor de PDF - entorno DEV"
+  message: "Compresor de PDF - entorno DEV v2"
   compressionQuality: "0.6"
 
 # NodePort 30081 -> localhost:8081 (ver k8s/kind-config.yaml)
