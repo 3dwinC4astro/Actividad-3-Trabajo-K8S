@@ -1,0 +1,39 @@
+# Promover a produccion (se ejecuta a mano desde la pestana Actions)
+# Copia a values-prod.yaml el tag que esta en dev, o el que se escriba,
+# y ArgoCD despliega esa version en el namespace de produccion.
+
+name: Promover a prod
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag de la imagen (vacio = el mismo de dev)"
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Actualizar tag en values-prod.yaml
+        run: |
+          TAG="${{ inputs.tag }}"
+          if [ -z "$TAG" ]; then
+            TAG=$(grep '^  tag:' helm/microservicio/values-dev.yaml | cut -d'"' -f2)
+          fi
+          echo "Version a promover: $TAG"
+          sed -i "s/^  tag: .*/  tag: \"$TAG\"/" helm/microservicio/values-prod.yaml
+          echo "TAG=$TAG" >> $GITHUB_ENV
+
+      - name: Commit y push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add helm/microservicio/values-prod.yaml
+          git commit -m "deploy prod: $TAG [skip ci]" || exit 0
+          git push origin HEAD:main
