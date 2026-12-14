@@ -4,3 +4,4 @@ target/
 .vscode/
 *.tgz
 *.mp4
+!Video/*.mp4
