@@ -1,0 +1,14 @@
+# Cluster local con kind.
+# Los puertos de abajo permiten abrir los servicios desde el navegador de Windows.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: actividad3
+nodes:
+  - role: control-plane
+    extraPortMappings:
+      - containerPort: 30081 # app en dev   -> http://localhost:8081
+        hostPort: 8081
+      - containerPort: 30082 # app en prod  -> http://localhost:8082
+        hostPort: 8082
+      - containerPort: 30443 # ArgoCD       -> https://localhost:8443
+        hostPort: 8443
