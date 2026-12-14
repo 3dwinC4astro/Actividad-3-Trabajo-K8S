@@ -1,3 +1,7 @@
+**Edwin Giovanni Castro Rosero**  
+Maestría en Arquitectura de Software  
+Universidad de La Sabana
+
 # Actividad-3-Trabajo-K8S
 
 Microservicio en Java (Spring Boot) que comprime archivos PDF, empaquetado con Docker, desplegado en Kubernetes local con un chart de Helm y gestionado con ArgoCD. Tiene un pipeline de CI/CD en GitHub Actions que construye y despliega cada vez que se hace commit en `main`.
