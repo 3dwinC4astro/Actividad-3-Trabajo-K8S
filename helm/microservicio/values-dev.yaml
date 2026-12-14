@@ -1,0 +1,18 @@
+# Overrides del entorno de desarrollo.
+# El tag de la imagen lo cambia el pipeline en cada commit a main.
+
+replicaCount: 1
+
+image:
+  tag: "latest"
+  pullPolicy: Always
+
+config:
+  environment: "dev"
+  message: "Compresor de PDF - entorno DEV"
+  compressionQuality: "0.6"
+
+# NodePort 30081 -> localhost:8081 (ver k8s/kind-config.yaml)
+service:
+  type: NodePort
+  nodePort: 30081

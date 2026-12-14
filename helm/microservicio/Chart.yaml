@@ -1,0 +1,6 @@
+apiVersion: v2
+name: microservicio
+description: Chart de Helm del microservicio para comprimir PDF
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

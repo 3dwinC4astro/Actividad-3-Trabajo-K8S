@@ -1,0 +1,26 @@
+# Overrides del entorno de produccion.
+# Mas replicas y recursos. El tag solo cambia cuando se promueve una version de dev.
+
+replicaCount: 3
+
+image:
+  tag: "latest"
+
+config:
+  environment: "prod"
+  message: "Compresor de PDF - entorno PROD"
+  compressionQuality: "0.5"
+  maxFileSize: "50MB"
+
+# NodePort 30082 -> localhost:8082
+service:
+  type: NodePort
+  nodePort: 30082
+
+resources:
+  requests:
+    cpu: 200m
+    memory: 384Mi
+  limits:
+    cpu: "1"
+    memory: 768Mi

@@ -1,0 +1,6 @@
+Desplegado {{ include "microservicio.fullname" . }} en el entorno {{ .Values.config.environment }}
+Imagen: {{ .Values.image.repository }}:{{ .Values.image.tag }}  |  Replicas: {{ .Values.replicaCount }}
+
+Probar:
+  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "microservicio.fullname" . }} 8090:{{ .Values.service.port }}
+  curl -F "file=@documento.pdf" http://localhost:8090/api/compress -o comprimido.pdf

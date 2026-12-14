@@ -1,0 +1,6 @@
+# Archivos que Helm ignora al empaquetar el chart
+.DS_Store
+.git/
+*.swp
+*.bak
+*.tmp

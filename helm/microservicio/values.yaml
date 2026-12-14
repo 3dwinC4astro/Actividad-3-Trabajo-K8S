@@ -1,0 +1,46 @@
+# Valores por defecto del chart.
+# Cada entorno sobrescribe solo lo que cambia en values-dev.yaml o values-prod.yaml
+
+replicaCount: 1
+
+image:
+  repository: ghcr.io/3dwinc4astro/actividad-3-trabajo-k8s
+  tag: "latest"
+  pullPolicy: IfNotPresent
+
+# Configuracion de la app, se pasa como variables de entorno mediante un ConfigMap
+config:
+  environment: "default"
+  message: "Servicio para comprimir PDF"
+  compressionQuality: "0.5" # calidad JPEG por defecto (0.1 a 1.0)
+  maxFileSize: "25MB"
+
+containerPort: 8080
+
+service:
+  type: ClusterIP
+  port: 80
+  nodePort: null # solo se usa si type es NodePort
+
+# La JVM necesita mas memoria que otros lenguajes
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+# Spring Boot tarda unos segundos en arrancar, por eso los initialDelaySeconds
+livenessProbe:
+  httpGet:
+    path: /health
+    port: http
+  initialDelaySeconds: 30
+  periodSeconds: 10
+readinessProbe:
+  httpGet:
+    path: /ready
+    port: http
+  initialDelaySeconds: 15
+  periodSeconds: 5
